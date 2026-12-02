@@ -1,0 +1,18 @@
+name: Notes API startup
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  startup:
+    name: ${{ vars.ZEROPATH_PROFILE_ID && format('ZeroPath startup ({0})', vars.ZEROPATH_PROFILE_ID) || 'Notes API startup' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22
+      - name: Check application startup
+        run: node --run test
